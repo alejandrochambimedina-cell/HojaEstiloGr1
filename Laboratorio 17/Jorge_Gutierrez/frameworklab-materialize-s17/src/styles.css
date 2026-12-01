@@ -1,0 +1,178 @@
+:root {
+  color-scheme: light;
+  --fondo: #f4f6f8;
+  --superficie: #ffffff;
+  --texto: #263238;
+  --primario: #00695c;
+  --borde: #d5dfe3;
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --fondo: #172126;
+  --superficie: #26343b;
+  --texto: #f1f5f6;
+  --primario: #80cbc4;
+  --borde: #52636b;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  min-height: 100vh;
+}
+
+nav {
+  background: var(--primario);
+}
+
+nav .brand-logo {
+  padding-left: 16px;
+  font-size: 1.4rem;
+}
+
+main {
+  padding-top: 24px;
+  padding-bottom: 48px;
+}
+
+h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+}
+
+.hero {
+  padding: 32px 0;
+}
+
+.filtros {
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.taller-card {
+  background: var(--superficie);
+  color: var(--texto);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  min-height: 290px;
+  display: flex;
+  flex-direction: column;
+}
+
+.taller-card .card-content {
+  flex-grow: 1;
+}
+
+.taller-card .card-title {
+  color: var(--primario);
+  font-weight: 700;
+}
+
+.taller-card p {
+  margin-bottom: 10px;
+}
+
+.card-action {
+  border-top: 1px solid var(--borde) !important;
+}
+
+.card-action .btn {
+  background: var(--primario);
+}
+
+input,
+select {
+  color: var(--texto);
+}
+
+input:focus,
+select:focus {
+  border-bottom: 1px solid var(--primario) !important;
+  box-shadow: 0 1px 0 0 var(--primario) !important;
+}
+
+.mensaje {
+  min-height: 28px;
+  font-weight: 600;
+}
+
+dialog {
+  width: min(90%, 520px);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  padding: 24px;
+  background: var(--superficie);
+  color: var(--texto);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 55%);
+}
+
+dialog h2 {
+  color: var(--primario);
+}
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 3px solid #ffab00;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 8px;
+  z-index: 1000;
+  background: var(--superficie);
+  color: var(--texto);
+  padding: 12px;
+}
+
+.skip-link:focus {
+  left: 8px;
+}
+
+@media (max-width: 992px) {
+  nav .brand-logo {
+    font-size: 1.2rem;
+  }
+
+  h1 {
+    font-size: 2.1rem;
+  }
+}
+
+@media (max-width: 600px) {
+  main {
+    padding-top: 12px;
+  }
+
+  .hero {
+    padding: 20px 0;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .taller-card {
+    min-height: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
