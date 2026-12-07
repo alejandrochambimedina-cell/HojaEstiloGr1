@@ -16,10 +16,10 @@
     <!-- Carrito (CSS propio de esta carpeta; global.css NO se carga porque su reset "*" anula las utilidades de Tailwind) -->
     <link rel="stylesheet" href="componentes-carrito.css">
 
-    <!-- Tailwind CSS v4 (versión de navegador: genera el CSS al cargar la página) -->
+      <!-- [1] Tailwind v4 por CDN: genera el CSS al cargar la página. -->
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.3.5"></script>
 
-    <!-- S09 / S15: en Tailwind v4 el tema y las animaciones se definen con CSS (@theme) -->
+    <!-- [2] @theme: define colores (marca) y animaciones propias. -->
     <style type="text/tailwindcss">
         @theme {
             --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
@@ -139,6 +139,8 @@
         </nav>
     </header>
 
+    <!-- [3] Carrito, pago y toast: mismo HTML que en las demás páginas,
+     para que inicio.js funcione sin cambios. -->
     <!-- Notificación Flotante (Toast) -->
     <div id="notificacion" class="notificacion"></div>
 
@@ -204,11 +206,13 @@
         <!-- ============ ENCABEZADO ============ -->
         <section class="mx-auto max-w-3xl animate-entrada px-4 pb-4 pt-12 text-center">
             <span class="inline-flex items-center gap-2 text-sm font-semibold text-marca"><i
-                    class="fa-solid fa-microchip"></i> Piezas de alto rendimiento · hecho con Tailwind</span>
+                    class="fa-solid fa-microchip"></i> Piezas de alto rendimiento </span>
             <h1 class="mt-2 text-4xl font-bold tracking-tight text-marca-oscuro sm:text-5xl">Componentes para PC</h1>
             <p class="mt-3 text-slate-500">Arma o repotencia tu computadora con la mejor tecnología en hardware.</p>
         </section>
 
+        <!-- [4] Buscador + filtros + ordenar. Cada botón tiene data-filtro,
+     que coincide con data-tipo de las tarjetas (cpu, gpu, ram...). -->
         <!-- ============ BUSCADOR, FILTROS Y ORDEN ============ -->
         <section
             class="mx-auto flex max-w-7xl flex-col items-center gap-4 px-4 pt-6 animate-entrada [animation-delay:150ms]">
@@ -256,10 +260,14 @@
             </div>
         </section>
 
+        <!-- [5] Catálogo: grilla responsive 1 → 2 → 3 → 4 columnas
+     (grid-cols-1 sm:2 lg:3 xl:4). -->
         <!-- ============ CATÁLOGO ============ -->
         <section id="catalogo-componentes" class="mx-auto max-w-7xl px-4 py-8">
             <div id="grid-componentes" class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
 
+        <!-- [6] Tarjeta: data-tipo = categoría del filtro; data-orden = posición
+     original (para "Relevancia"). La línea azul y el zoom usan "group-hover". -->
                 <article
                     class="producto group relative flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-300 hover:-translate-y-2 hover:shadow-xl animate-entrada-tarjeta"
                     data-tipo="cpu" data-orden="0">
@@ -298,6 +306,9 @@
                         <p class="mt-3 flex items-start gap-2 text-xs font-medium text-emerald-600"><i
                                 class="fa-solid fa-box-open mt-0.5"></i><span>Incluye pasta térmica de regalo + Garantía
                                 de 3 años</span></p>
+        
+        <!-- [7] .producto-pie con <strong> (precio) y <button>: inicio.js lee esa
+     estructura para agregar al carrito. No cambiar estas clases. -->
                         <div class="producto-pie mt-4 flex items-center justify-between gap-3">
                             <strong class="text-xl font-bold text-slate-900">S/ 1,950.00</strong>
                             <button type="button"
@@ -911,6 +922,7 @@
                     </div>
                 </article>
 
+     <!-- [8] Mensaje "sin resultados": se muestra cuando el filtro no encuentra nada. -->
                 <p id="mensajeSinResultados" class="col-span-full hidden py-8 text-center text-slate-500">
                     No se encontraron productos que coincidan con tu búsqueda.
                 </p>
@@ -986,6 +998,8 @@
         </div>
     </footer>
 
+    <!-- [9] inicio.js = carrito/filtros/buscador (compartido).
+     componentes.js = orden, animación escalonada y menú móvil (solo esta página). -->
     <!-- Carrito, filtro y búsqueda compartidos del proyecto -->
     <script src="../Recursos/JS/inicio.js"></script>
     <!-- Lógica propia de esta página: orden por precio, animación escalonada y menú móvil -->
