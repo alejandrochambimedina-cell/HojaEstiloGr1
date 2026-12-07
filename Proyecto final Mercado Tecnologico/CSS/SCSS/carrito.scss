@@ -226,52 +226,152 @@
 }
 
 /* =========================================
-   MODAL DE PAGO
-   (usa la misma base que .modal-carrito)
+   CARRITO LATERAL
+   (panel que entra por la derecha)
 ========================================= */
-
-.form-pago {
-    display: flex;
-    flex-direction: column;
-    padding-top: 10px;
-
-    label {
-        font-size: 0.85rem;
-        font-weight: 500;
-        margin-top: 8px;
-    }
-
-    input {
-        padding: 8px;
-        border: 1px solid #cbd5e1;
-        border-radius: 5px;
-        font-family: inherit;
-
-        &:focus {
-            outline: none;
-            border-color: var(--azul, #0866e8);
-        }
-    }
+@keyframes entrar-derecha {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
 }
 
-.mensaje-error {
-    color: #e11d48;
-    font-size: 0.85rem;
-    min-height: 1.2rem;
-    margin-top: 8px;
+#modal-carrito {
+  justify-content: flex-end;
+  align-items: stretch;
 }
 
-.mensaje-exito {
-    display: none;
-    text-align: center;
-    padding: 20px 0 5px;
-
-    i {
-        font-size: 3rem;
-        color: #16a34a;
-    }
-
-    h3 {
-        margin: 10px 0 15px;
-    }
+#modal-carrito .modal-contenido {
+  width: 100%;
+  color: #172033;
+  color-scheme: light;
+  max-width: 430px;
+  border-radius: 0;
+  display: flex;
+  flex-direction: column;
+  animation: entrar-derecha 0.3s ease-out;
 }
+
+#modal-carrito .modal-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #071a3d;
+}
+
+#modal-carrito #lista-carrito {
+  flex: 1;
+  max-height: none;
+}
+
+#modal-carrito #lista-carrito li {
+  padding: 14px 0;
+}
+
+.producto-carrito {
+  flex: 1;
+  min-width: 0;
+  line-height: 1.35;
+}
+
+.producto-carrito > strong {
+  display: block;
+  color: #071a3d;
+}
+
+.producto-carrito .controles-cantidad {
+  margin-top: 8px;
+}
+
+.producto-carrito .btn-cantidad,
+.producto-carrito .btn-eliminar {
+  width: 30px;
+  height: 30px;
+  padding: 0;
+}
+
+.producto-carrito .btn-eliminar {
+  margin-left: auto;
+  background: none;
+  color: #64748b;
+}
+
+.producto-carrito .btn-eliminar:hover {
+  color: #e11d48;
+}
+
+/* Miniatura del producto (carrito y pasarela) */
+.miniatura {
+  width: 52px;
+  height: 52px;
+  flex-shrink: 0;
+  object-fit: contain;
+  display: grid;
+  place-items: center;
+  border-radius: 8px;
+  background: #f4f7fb;
+  color: #0866e8;
+}
+
+#modal-carrito .miniatura {
+  width: 72px;
+  height: 72px;
+}
+
+#modal-carrito #lista-carrito .carrito-vacio {
+  flex-direction: column;
+  justify-content: center;
+  padding: 3rem 1rem;
+  border: none;
+  color: #64748b;
+}
+
+.carrito-vacio i {
+  font-size: 2.5rem;
+  color: #cbd5e1;
+}
+
+/* Aviso: pedido pagado al que le falta la dirección */
+#modal-carrito #lista-carrito .entrega-pendiente {
+  display: block;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #e8f2ff;
+}
+
+.entrega-pendiente a {
+  color: #0866e8;
+  font-weight: 600;
+}
+
+#modal-carrito .modal-footer {
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+#modal-carrito .modal-footer p {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  font-size: 1.1rem;
+}
+
+#modal-carrito .btn-vaciar,
+#modal-carrito .btn-comprar {
+  min-height: 46px;
+  padding: 0 18px;
+  border-radius: 0.6rem;
+  font: inherit;
+  font-weight: 600;
+}
+
+#modal-carrito .btn-comprar {
+  flex: 1;
+}
+
+#modal-carrito .btn-comprar:hover {
+  background: #064db0;
+}
+

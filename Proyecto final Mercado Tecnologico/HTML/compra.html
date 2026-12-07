@@ -8,7 +8,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="TecnoStore - Accesorios y productos gaming: teclados, mouse, audífonos, sillas y monitores.">
+        content="TecnoStore - Pago y entrega de tu pedido.">
 
     <title>Realizar compra | TecnoStore</title>
 
@@ -24,6 +24,7 @@
     <link rel="stylesheet" href="../CSS/estilos.css">
     <link rel="stylesheet" href="../CSS/global.css">
     <link rel="stylesheet" href="../CSS/carrito.css">
+    <link rel="stylesheet" href="../CSS/compra.css">
 </head>
 
 <body>
@@ -62,7 +63,7 @@
                 <span>Componentes</span>
             </a>
 
-            <a href="gaming.html" class="activo">
+            <a href="gaming.html">
                 <i class="fa-solid fa-gamepad"></i>
                 <span>Accesorios y Gaming</span>
             </a>
@@ -102,70 +103,200 @@
         </div>
     </div>
 
-    <!-- Modal de Pago (se abre al presionar "Comprar" en el carrito) -->
-    <div id="modal-pago" class="modal-carrito">
-        <div class="modal-contenido">
-            <div class="modal-header">
-                <h3><i class="fa-solid fa-credit-card"></i> Procesar Pago</h3>
-                <button class="btn-cerrar" onclick="cerrarPago()">&times;</button>
-            </div>
 
-            <!-- Formulario de pago (simulado) -->
-            <form id="form-pago" class="form-pago" onsubmit="procesarPago(event)" autocomplete="off" novalidate>
-                <p>Total a pagar: <strong>S/ <span id="total-pago">0.00</span></strong></p>
+    <!-- =============PASARELA DE COMPRA=============== -->
+    <main class="compra">
+        <h1>Finalizar compra</h1>
 
-                <label for="pago-nombre">Nombre del titular</label>
-                <input type="text" id="pago-nombre" placeholder="Ej: Juan Pérez">
+        <ol class="pasos" id="pasos" aria-label="Pasos de la compra">
+            <li><span>1</span> Pago</li>
+            <li><span>2</span> Entrega</li>
+            <li><span>3</span> Confirmación</li>
+        </ol>
 
-                <label for="pago-tarjeta">Número de tarjeta (16 dígitos)</label>
-                <input type="text" id="pago-tarjeta" maxlength="16" placeholder="1234567812345678">
+        <div class="compra-columnas" id="columnas">
 
-                <label for="pago-vencimiento">Vencimiento (MM/AA)</label>
-                <input type="text" id="pago-vencimiento" maxlength="5" placeholder="08/28">
+            <!-- Carrito vacío -->
+            <section class="panel centrado" id="paso-vacio" hidden>
+                <i class="fa-solid fa-cart-shopping icono-grande"></i>
+                <h2 tabindex="-1">Tu carrito está vacío</h2>
+                <p class="panel-texto">Agrega un producto para poder comprar.</p>
+                <a href="index.html" class="btn">Ver productos</a>
+            </section>
 
-                <label for="pago-cvv">CVV</label>
-                <input type="password" id="pago-cvv" maxlength="3" placeholder="123">
+            <!-- Paso 1: Pago -->
+            <section class="panel" id="paso-pago">
+                <h2 tabindex="-1">¿Cómo quieres pagar?</h2>
+                <p class="panel-texto">Después del pago te pediremos la dirección de entrega.</p>
+                <p class="aviso"><i class="fa-solid fa-circle-info"></i>
+                    <span>Pago de demostración: no se cobra nada. No uses los datos de una tarjeta real.</span></p>
 
-                <p id="mensaje-error" class="mensaje-error"></p>
+                <form id="form-pago" autocomplete="off" novalidate>
+                    <fieldset class="metodos" aria-label="Método de pago">
+                        <label><input type="radio" name="metodo" value="tarjeta" checked>
+                            <i class="fa-solid fa-credit-card"></i> Tarjeta</label>
+                        <label><input type="radio" name="metodo" value="yape">
+                            <i class="fa-solid fa-mobile-screen"></i> Yape</label>
+                    </fieldset>
 
-                <div class="modal-footer">
-                    <button type="button" class="btn-vaciar" onclick="cancelarPago()">Cancelar</button>
-                    <button type="submit" class="btn-comprar">Pagar</button>
+                    <div id="campos-tarjeta">
+                        <div class="tarjeta-previa" aria-hidden="true">
+                            <div class="tarjeta-fila"><i class="fa-solid fa-microchip"></i><strong>TecnoStore</strong></div>
+                            <div class="tarjeta-numero" id="previa-numero">•••• •••• •••• ••••</div>
+                            <div class="tarjeta-fila">
+                                <span id="previa-nombre">NOMBRE DEL TITULAR</span>
+                                <span id="previa-vencimiento">MM/AA</span>
+                            </div>
+                        </div>
+                        <div class="campos">
+                            <div class="campo campo-ancho">
+                                <label for="pago-tarjeta">Número de tarjeta</label>
+                                <input type="text" id="pago-tarjeta" inputmode="numeric" maxlength="19" placeholder="1234 5678 1234 5678">
+                            </div>
+                            <div class="campo campo-ancho">
+                                <label for="pago-nombre">Nombre del titular</label>
+                                <input type="text" id="pago-nombre" placeholder="Ej: Juan Pérez">
+                            </div>
+                            <div class="campo">
+                                <label for="pago-vencimiento">Vencimiento</label>
+                                <input type="text" id="pago-vencimiento" inputmode="numeric" maxlength="5" placeholder="MM/AA">
+                            </div>
+                            <div class="campo">
+                                <label for="pago-cvv">CVV</label>
+                                <input type="password" id="pago-cvv" inputmode="numeric" maxlength="3" placeholder="123">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="campos-yape" class="campos" hidden>
+                        <div class="campo">
+                            <label for="yape-celular">Celular afiliado a Yape</label>
+                            <input type="tel" id="yape-celular" maxlength="9" placeholder="987654321">
+                        </div>
+                        <div class="campo">
+                            <label for="yape-codigo">Código de aprobación</label>
+                            <input type="text" id="yape-codigo" inputmode="numeric" maxlength="6" placeholder="123456">
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-pasarela" id="btn-pagar">Pagar</button>
+                </form>
+            </section>
+
+            <!-- Paso 2: Entrega -->
+            <section class="panel" id="paso-entrega" hidden>
+                <p class="aviso aviso-exito"><i class="fa-solid fa-circle-check"></i> <span id="aviso-pagado"></span></p>
+                <h2 tabindex="-1">¿Dónde entregamos tu pedido?</h2>
+                <p class="panel-texto">Completa los datos de quien lo recibirá.</p>
+
+                <form id="form-entrega" novalidate>
+                    <div class="campos">
+                        <div class="campo">
+                            <label for="entrega-nombre">Nombre completo</label>
+                            <input type="text" id="entrega-nombre" autocomplete="name">
+                        </div>
+                        <div class="campo">
+                            <label for="entrega-dni">DNI</label>
+                            <input type="text" id="entrega-dni" inputmode="numeric" maxlength="8">
+                        </div>
+                        <div class="campo">
+                            <label for="entrega-celular">Celular</label>
+                            <input type="tel" id="entrega-celular" maxlength="9" autocomplete="tel-national">
+                        </div>
+                        <div class="campo">
+                            <label for="entrega-correo">Correo electrónico</label>
+                            <input type="email" id="entrega-correo" autocomplete="email">
+                        </div>
+                        <div class="campo">
+                            <label for="entrega-departamento">Departamento</label>
+                            <select id="entrega-departamento">
+                                <option value="">Elige uno</option>
+                                <option>Amazonas</option>
+                                <option>Áncash</option>
+                                <option>Apurímac</option>
+                                <option>Arequipa</option>
+                                <option>Ayacucho</option>
+                                <option>Cajamarca</option>
+                                <option>Callao</option>
+                                <option>Cusco</option>
+                                <option>Huancavelica</option>
+                                <option>Huánuco</option>
+                                <option>Ica</option>
+                                <option>Junín</option>
+                                <option>La Libertad</option>
+                                <option>Lambayeque</option>
+                                <option>Lima</option>
+                                <option>Loreto</option>
+                                <option>Madre de Dios</option>
+                                <option>Moquegua</option>
+                                <option>Pasco</option>
+                                <option>Piura</option>
+                                <option>Puno</option>
+                                <option>San Martín</option>
+                                <option>Tacna</option>
+                                <option>Tumbes</option>
+                                <option>Ucayali</option>
+                            </select>
+                        </div>
+                        <div class="campo">
+                            <label for="entrega-distrito">Provincia y distrito</label>
+                            <input type="text" id="entrega-distrito" placeholder="Ej: Lima, Miraflores">
+                        </div>
+                        <div class="campo campo-ancho">
+                            <label for="entrega-direccion">Dirección</label>
+                            <input type="text" id="entrega-direccion" autocomplete="street-address" placeholder="Calle, número, departamento o piso">
+                        </div>
+                        <div class="campo campo-ancho">
+                            <label for="entrega-referencia">Referencia (opcional)</label>
+                            <input type="text" id="entrega-referencia" placeholder="Ej: frente al parque">
+                        </div>
+                        <div class="campo">
+                            <label for="entrega-fecha">Fecha de entrega</label>
+                            <input type="date" id="entrega-fecha">
+                        </div>
+                        <div class="campo">
+                            <label for="entrega-horario">Horario</label>
+                            <select id="entrega-horario">
+                                <option>de 9 a. m. a 1 p. m.</option>
+                                <option>de 2 p. m. a 6 p. m.</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-pasarela"><i class="fa-solid fa-truck-fast"></i> Confirmar entrega</button>
+                </form>
+            </section>
+
+            <!-- Paso 3: Confirmación -->
+            <section class="panel" id="paso-confirmacion" hidden>
+                <div class="centrado">
+                    <i class="fa-solid fa-circle-check icono-grande icono-exito"></i>
+                    <h2 tabindex="-1">¡Gracias por tu compra!</h2>
+                    <p>Tu pedido <strong id="conf-numero"></strong> está confirmado.</p>
                 </div>
-            </form>
+                <dl class="datos-pedido">
+                    <div><dt>Recibe</dt><dd id="conf-recibe"></dd></div>
+                    <div><dt>Contacto</dt><dd id="conf-contacto"></dd></div>
+                    <div><dt>Entrega</dt><dd id="conf-fecha"></dd></div>
+                    <div><dt>Pago</dt><dd id="conf-pago"></dd></div>
+                    <div class="campo-ancho"><dt>Dirección</dt><dd id="conf-direccion"></dd></div>
+                </dl>
+                <ul class="resumen-lista" id="conf-lista"></ul>
+                <div class="resumen-fila resumen-total"><span>Total pagado</span><span id="conf-total"></span></div>
+                <div class="acciones">
+                    <button type="button" class="btn btn-secundario" id="btn-imprimir"><i class="fa-solid fa-print"></i> Imprimir comprobante</button>
+                    <a href="index.html" class="btn">Seguir comprando</a>
+                </div>
+            </section>
 
-            <!-- Mensaje de éxito (oculto hasta que se procesa el pago) -->
-            <div id="mensaje-exito" class="mensaje-exito">
-                <i class="fa-solid fa-circle-check"></i>
-                <h3>¡Pago procesado con éxito!</h3>
-                <button class="btn-comprar" onclick="cerrarPago()">Aceptar</button>
-            </div>
+            <!-- Resumen del pedido -->
+            <aside class="panel resumen" id="resumen">
+                <h2>Tu pedido</h2>
+                <ul class="resumen-lista" id="resumen-lista"></ul>
+                <div class="resumen-fila"><span>Subtotal</span><span id="resumen-subtotal"></span></div>
+                <div class="resumen-fila"><span>Envío</span><span class="gratis">Gratis</span></div>
+                <div class="resumen-fila resumen-total"><span id="resumen-etiqueta">Total a pagar</span><span id="resumen-total"></span></div>
+            </aside>
         </div>
-    </div>
-
-    <!-- ================================================= CONTENIDO DE COMPRA ================================================== -->
-    <main class="pagina-compra">
-        <section class="seccion-compra">
-            <h1>Realizar compra</h1>
-            <p> Completa tus datos para solicitar tu pedido. </p> <!-- FORMULARIO -->
-            <form id="formulario-compra"> <!-- Nombre -->
-                <div class="campo"> <label for="nombre"> Nombre completo </label> <input type="text" id="nombre"
-                        name="nombre" placeholder="Ingresa tu nombre" required> </div> <!-- Teléfono -->
-                <div class="campo"> <label for="telefono"> Teléfono </label> <input type="tel" id="telefono"
-                        name="telefono" placeholder="Ingresa tu teléfono" required> </div> <!-- Correo -->
-                <div class="campo"> <label for="correo"> Correo electrónico </label> <input type="email" id="correo"
-                        name="correo" placeholder="Ingresa tu correo" required> </div> <!-- Dirección -->
-                <div class="campo"> <label for="direccion"> Dirección </label> <input type="text" id="direccion"
-                        name="direccion" placeholder="Ingresa tu dirección" required> </div> <!-- Producto -->
-                <div class="campo"> <label for="producto"> Producto </label> <input type="text" id="producto"
-                        name="producto" placeholder="¿Qué producto deseas?" required> </div> <!-- Cantidad -->
-                <div class="campo"> <label for="cantidad"> Cantidad </label> <input type="number" id="cantidad"
-                        name="cantidad" min="1" value="1" required> </div> <!-- Mensaje -->
-                <div class="campo"> <label for="mensaje"> Mensaje </label> <textarea id="mensaje" name="mensaje"
-                        placeholder="Escribe alguna consulta sobre tu pedido"> </textarea> </div> <!-- BOTÓN --> <button
-                    type="submit" class="btn-enviar-compra"> Enviar pedido </button>
-            </form>
-        </section>
     </main>
 
     <!-- =============FOOTER=============== -->
@@ -273,6 +404,7 @@
     </div>
 
     <script src="../JS/inicio.js"></script>
+    <script src="../JS/compra.js"></script>
 
 
 

@@ -1,0 +1,427 @@
+/* =========================================
+   PASARELA DE COMPRA (compra.html)
+   Usa las variables de global.css
+========================================= */
+.compra [hidden] {
+  display: none !important;
+}
+
+.compra {
+  width: 90%;
+  max-width: 1120px;
+  margin: 2.5rem auto 4rem;
+}
+
+.compra h1 {
+  color: var(--azul-oscuro);
+  font-size: clamp(1.6rem, 3vw, 2.2rem);
+  line-height: 1.2;
+  margin-bottom: 1.5rem;
+}
+
+/* ===== Pasos ===== */
+.pasos {
+  list-style: none;
+  display: flex;
+  margin-bottom: 2rem;
+}
+
+.pasos li {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  color: var(--gris-texto);
+  font-size: 0.9rem;
+  font-weight: 500;
+}
+
+.pasos li:last-child {
+  flex: none;
+}
+
+/* Línea que une un paso con el siguiente */
+.pasos li:not(:last-child)::after {
+  content: "";
+  flex: 1;
+  height: 2px;
+  margin-right: 0.6rem;
+  background: var(--gris-claro);
+}
+
+.pasos li.hecho:not(:last-child)::after {
+  background: var(--azul);
+}
+
+.pasos li span {
+  width: 34px;
+  height: 34px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background: var(--blanco);
+  border: 2px solid var(--gris-claro);
+}
+
+.pasos li.actual {
+  color: var(--azul-oscuro);
+  font-weight: 600;
+}
+
+.pasos li.actual span,
+.pasos li.hecho span {
+  background: var(--azul);
+  border-color: var(--azul);
+  color: var(--blanco);
+}
+
+/* ===== Columnas ===== */
+.compra-columnas {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 360px;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.compra-columnas.sin-resumen {
+  grid-template-columns: minmax(0, 720px);
+  justify-content: center;
+}
+
+.panel {
+  background: var(--blanco);
+  border-radius: var(--radio);
+  box-shadow: var(--sombra);
+  padding: 2rem;
+}
+
+.panel h2 {
+  color: var(--azul-oscuro);
+  font-size: 1.25rem;
+  margin-bottom: 0.3rem;
+}
+
+.panel h2:focus {
+  outline: none;
+}
+
+.panel-texto {
+  color: var(--gris-texto);
+  font-size: 0.9rem;
+  margin-bottom: 1.3rem;
+}
+
+.aviso {
+  display: flex;
+  gap: 0.6rem;
+  align-items: baseline;
+  padding: 0.75rem 1rem;
+  margin-bottom: 1.3rem;
+  border-radius: 0.6rem;
+  background: var(--azul-suave);
+  color: #0b4aa2;
+  font-size: 0.85rem;
+}
+
+.aviso-exito {
+  background: #e7f7ed;
+  color: #14653a;
+}
+
+/* ===== Métodos de pago ===== */
+.metodos {
+  border: none;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.8rem;
+  margin-bottom: 1.5rem;
+}
+
+.metodos label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.9rem 1rem;
+  border: 2px solid #e2e8f0;
+  border-radius: 0.7rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+  cursor: pointer;
+  transition: var(--transicion);
+}
+
+.metodos label:has(:checked) {
+  border-color: var(--azul);
+  background: var(--azul-suave);
+}
+
+.metodos label:has(:focus-visible) {
+  outline: 3px solid rgba(8, 102, 232, 0.35);
+}
+
+.metodos input {
+  accent-color: var(--azul);
+}
+
+.metodos i {
+  color: var(--azul);
+}
+
+/* ===== Vista previa de la tarjeta ===== */
+.tarjeta-previa {
+  max-width: 340px;
+  aspect-ratio: 1.586;
+  margin: 0 auto 1.5rem;
+  padding: 1.4rem;
+  border-radius: 1rem;
+  color: var(--blanco);
+  background: linear-gradient(135deg, var(--azul-profundo), var(--azul-oscuro) 45%, var(--azul));
+  box-shadow: var(--sombra-hover);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.tarjeta-fila {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 1rem;
+  font-size: 0.85rem;
+}
+
+.tarjeta-fila .fa-microchip {
+  font-size: 1.9rem;
+  color: #f2cf7a;
+}
+
+.tarjeta-numero {
+  font-size: 1.2rem;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+#previa-nombre {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ===== Campos ===== */
+.campos {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.campo-ancho {
+  grid-column: 1 / -1;
+}
+
+.campo label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+}
+
+.campo input,
+.campo select {
+  width: 100%;
+  min-height: 46px;
+  padding: 0.6rem 0.8rem;
+  border: 1px solid var(--gris-claro);
+  border-radius: 0.6rem;
+  background: var(--blanco);
+  color: inherit;
+  font: inherit;
+}
+
+.campo input:focus,
+.campo select:focus {
+  outline: none;
+  border-color: var(--azul);
+  box-shadow: 0 0 0 3px rgba(8, 102, 232, 0.18);
+}
+
+.campo [aria-invalid="true"] {
+  border-color: #e11d48;
+}
+
+.campo-error {
+  color: #be123c;
+  font-size: 0.8rem;
+}
+
+.btn-pasarela {
+  width: 100%;
+  margin-top: 1.6rem;
+  min-height: 52px;
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.btn-pasarela:disabled {
+  opacity: 0.7;
+  cursor: wait;
+  transform: none;
+}
+
+/* ===== Resumen del pedido ===== */
+.resumen {
+  position: sticky;
+  top: 100px;
+  padding: 1.5rem;
+}
+
+.resumen-lista {
+  list-style: none;
+  margin: 0.8rem 0;
+  max-height: 320px;
+  overflow-y: auto;
+}
+
+#conf-lista {
+  max-height: none;
+}
+
+.resumen-lista li {
+  display: grid;
+  grid-template-columns: 52px 1fr auto;
+  gap: 0.8rem;
+  align-items: center;
+  padding: 0.6rem 0;
+  font-size: 0.85rem;
+  line-height: 1.35;
+}
+
+.resumen-lista small {
+  display: block;
+  color: var(--gris-texto);
+}
+
+.resumen-fila {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.9rem;
+  padding: 0.25rem 0;
+}
+
+.resumen-total {
+  margin-top: 0.6rem;
+  padding-top: 0.8rem;
+  border-top: 1px solid #e2e8f0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--azul-oscuro);
+}
+
+.gratis {
+  color: #15803d;
+  font-weight: 600;
+}
+
+/* ===== Confirmación y carrito vacío ===== */
+.centrado {
+  text-align: center;
+}
+
+.icono-grande {
+  font-size: 3.5rem;
+  color: var(--azul);
+  margin-bottom: 1rem;
+}
+
+.icono-exito {
+  color: #16a34a;
+  animation: zoom-entrada 0.5s ease-out;
+}
+
+.datos-pedido {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.1rem;
+  margin: 1.5rem 0;
+  padding: 1.3rem;
+  border-radius: 0.8rem;
+  background: var(--gris-fondo);
+}
+
+.datos-pedido dt {
+  color: var(--gris-texto);
+  font-size: 0.8rem;
+}
+
+.datos-pedido dd {
+  font-weight: 500;
+  font-size: 0.92rem;
+  overflow-wrap: anywhere;
+}
+
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.6rem;
+}
+
+.acciones .btn {
+  font-family: inherit;
+}
+
+@media (max-width: 900px) {
+  .compra-columnas {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .resumen {
+    position: static;
+    order: -1;
+  }
+
+  .resumen-lista {
+    max-height: 200px;
+  }
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 1.3rem;
+  }
+
+  .campos,
+  .datos-pedido {
+    grid-template-columns: 1fr;
+  }
+
+  .pasos li {
+    font-size: 0.8rem;
+    gap: 0.4rem;
+  }
+
+  /* 16px evita que el celular haga zoom al escribir */
+  .campo input,
+  .campo select {
+    font-size: 16px;
+  }
+}
+
+/* Al imprimir solo sale el comprobante */
+@media print {
+  .header,
+  .footer,
+  .footer-derechos,
+  .pasos,
+  .acciones,
+  .compra h1,
+  .notificacion,
+  .modal-carrito {
+    display: none !important;
+  }
+
+  .panel {
+    box-shadow: none;
+  }
+}

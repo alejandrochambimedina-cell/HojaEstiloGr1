@@ -7,14 +7,15 @@ function guardarCarrito() {
 }
 
 // 2. Agregar producto o incrementar cantidad
-function agregarAlCarrito(nombre, precio) {
+function agregarAlCarrito(nombre, precio, imagen) {
     // Busca si el producto ya existe en el arreglo
     const productoExistente = carrito.find(item => item.nombre === nombre);
 
     if (productoExistente) {
         productoExistente.cantidad += 1; // Si existe, suma 1
+        if (imagen) productoExistente.imagen = imagen;
     } else {
-        carrito.push({ nombre, precio: Number(precio), cantidad: 1 }); // Si no, lo crea con cantidad 1
+        carrito.push({ nombre, precio: Number(precio), imagen, cantidad: 1 }); // Si no, lo crea con cantidad 1
     }
 
     renderizarCarrito();
@@ -80,6 +81,27 @@ function cerrarCarrito() {
     document.getElementById("modal-carrito").style.display = "none";
 }
 
+// 6.1 Cerrar el carrito al hacer clic fuera del panel o con la tecla Escape
+document.addEventListener("click", function (e) {
+    if (e.target.id === "modal-carrito") cerrarCarrito();
+});
+document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape" && document.getElementById("modal-carrito")) cerrarCarrito();
+});
+
+// 6.2 Ayudas para dibujar productos (también las usa compra.js)
+function escaparHTML(texto) {
+    const div = document.createElement("div");
+    div.textContent = texto;
+    return div.innerHTML.replace(/"/g, "&quot;");
+}
+
+function imagenProducto(prod) {
+    return prod.imagen
+        ? `<img class="miniatura" src="${escaparHTML(prod.imagen)}" alt="">`
+        : `<div class="miniatura"><i class="fa-solid fa-box"></i></div>`;
+}
+
 // 7. Renderizar datos en el DOM
 function renderizarCarrito() {
     guardarCarrito(); // Cada vez que se redibuja el carrito, también se guarda
@@ -98,7 +120,7 @@ function renderizarCarrito() {
     let totalPrecio = 0;
 
     if (carrito.length === 0) {
-        lista.innerHTML = "<li style='color:#888; justify-content:center;'>Carrito vacío</li>";
+        lista.innerHTML = `<li class="carrito-vacio"><i class="fa-solid fa-cart-shopping"></i>Tu carrito está vacío</li>`;
     } else {
         carrito.forEach((prod, index) => {
             const subtotal = prod.precio * prod.cantidad;
@@ -106,75 +128,46 @@ function renderizarCarrito() {
 
             lista.innerHTML += `
                 <li>
-                    <span>${prod.nombre} (S/ ${subtotal.toFixed(2)})</span>
-                    <div class="controles-cantidad">
-                        <button class="btn-cantidad" onclick="cambiarCantidad(${index}, -1)">-</button>
-                        <strong>${prod.cantidad}</strong>
-                        <button class="btn-cantidad" onclick="cambiarCantidad(${index}, 1)">+</button>
-                        <button class="btn-eliminar" onclick="eliminarDelCarrito(${index})">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
+                    ${imagenProducto(prod)}
+                    <div class="producto-carrito">
+                        ${escaparHTML(prod.nombre)}
+                        <strong>S/ ${subtotal.toFixed(2)}</strong>
+                        <div class="controles-cantidad">
+                            <button class="btn-cantidad" aria-label="Quitar uno" onclick="cambiarCantidad(${index}, -1)">-</button>
+                            <strong>${prod.cantidad}</strong>
+                            <button class="btn-cantidad" aria-label="Agregar uno" onclick="cambiarCantidad(${index}, 1)">+</button>
+                            <button class="btn-eliminar" aria-label="Eliminar producto" onclick="eliminarDelCarrito(${index})">
+                                <i class="fa-solid fa-trash"></i>
+                            </button>
+                        </div>
                     </div>
                 </li>
             `;
         });
     }
 
+    // Si hay un pedido pagado al que le falta la dirección, se recuerda aquí
+    if (localStorage.getItem("pedidoPendiente")) {
+        lista.insertAdjacentHTML("afterbegin", `
+            <li class="entrega-pendiente">Tienes un pedido pagado sin dirección.
+                <a href="compra.html">Completar entrega</a></li>`);
+    }
+
     totalSpan.textContent = totalPrecio.toFixed(2);
+
+    // Avisa a la pasarela (compra.js) que el carrito cambió
+    document.dispatchEvent(new Event("carrito-actualizado"));
 }
 
-// 8. Finalizar compra: cierra el carrito y abre el modal de pago con el total
+// 8. Finalizar compra: lleva a la pasarela (compra.html + compra.js)
 function finalizarCompra() {
-    if (carrito.length === 0) return alert("Agrega productos primero.");
+    if (carrito.length === 0) return mostrarNotificacion("Agrega productos primero.");
 
-    const total = carrito.reduce((acc, item) => acc + item.precio * item.cantidad, 0);
-    document.getElementById("total-pago").textContent = total.toFixed(2);
+    // Si ya estamos en el paso de pago, solo se cierra el carrito
+    const pasoPago = document.getElementById("paso-pago");
+    if (pasoPago && !pasoPago.hidden) return cerrarCarrito();
 
-    cerrarCarrito();
-    document.getElementById("modal-pago").style.display = "flex";
-}
-
-// 8.1 Validar los campos del pago; devuelve el mensaje de error o "" si todo está bien
-function validarPago(nombre, tarjeta, vencimiento, cvv) {
-    if (nombre === "") return "Ingresa el nombre del titular.";
-    if (!/^\d{16}$/.test(tarjeta)) return "La tarjeta debe tener 16 números.";
-    if (!/^\d{2}\/\d{2}$/.test(vencimiento)) return "El vencimiento debe tener el formato MM/AA.";
-    if (!/^\d{3}$/.test(cvv)) return "El CVV debe tener 3 números.";
-    return "";
-}
-
-// 8.2 Procesar el pago (se ejecuta al enviar el formulario)
-function procesarPago(e) {
-    e.preventDefault(); // Evita que la página se recargue
-
-    const nombre = document.getElementById("pago-nombre").value.trim();
-    const tarjeta = document.getElementById("pago-tarjeta").value.trim();
-    const vencimiento = document.getElementById("pago-vencimiento").value.trim();
-    const cvv = document.getElementById("pago-cvv").value.trim();
-
-    const error = validarPago(nombre, tarjeta, vencimiento, cvv);
-    document.getElementById("mensaje-error").textContent = error;
-    if (error !== "") return; // Si hay error, se muestra y no se continúa
-
-    // Pago "aprobado": se oculta el formulario, se muestra el éxito y se vacía el carrito
-    document.getElementById("form-pago").style.display = "none";
-    document.getElementById("mensaje-exito").style.display = "block";
-    vaciarCarrito();
-}
-
-// 8.3 Cerrar el modal de pago y dejarlo listo para la próxima vez
-function cerrarPago() {
-    document.getElementById("modal-pago").style.display = "none";
-    document.getElementById("form-pago").reset();
-    document.getElementById("form-pago").style.display = ""; // "" = vuelve al estilo del CSS (flex)
-    document.getElementById("mensaje-exito").style.display = "none";
-    document.getElementById("mensaje-error").textContent = "";
-}
-
-// 8.4 Cancelar el pago: se cierra el modal pero el carrito NO se borra
-function cancelarPago() {
-    cerrarPago();
-    mostrarNotificacion("Pago cancelado. Tus productos siguen en el carrito.");
+    window.location.href = "compra.html";
 }
 
 // Al cargar cualquier página, se muestra el carrito guardado (contador del header incluido)
@@ -192,7 +185,9 @@ document.addEventListener("click", function (e) {
     const textoPrecio = tarjeta.querySelector(".producto-pie strong").textContent;
     const precio = parseFloat(textoPrecio.replace("S/", "").replace(/,/g, "").trim());
 
-    agregarAlCarrito(nombre, precio);
+    const foto = tarjeta.querySelector("img");
+
+    agregarAlCarrito(nombre, precio, foto ? foto.getAttribute("src") : "");
 });
 
 //___________________________________________
