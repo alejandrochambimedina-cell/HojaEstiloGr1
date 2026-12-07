@@ -484,6 +484,41 @@
             </div>
         </section>
 
+        <!-- ============ FICHA: TAILWIND CSS ============ -->
+        <section class="mx-auto max-w-7xl px-4 pb-4 pt-6" aria-labelledby="tituloFicha">
+            <h2 id="tituloFicha" class="mb-6 text-center text-2xl font-bold text-marca-oscuro sm:text-3xl"><i class="fa-solid fa-wind mr-2 text-marca"></i>Sobre Tailwind CSS</h2>
+            <div class="grid gap-5 md:grid-cols-2">
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="mb-3 flex items-center gap-3">
+                    <span class="grid size-10 place-items-center rounded-xl bg-marca/10 text-marca"><i class="fa-solid fa-book-open"></i></span>
+                    <h3 class="text-lg font-semibold text-slate-900">Definición</h3>
+                </div>
+                <div class="space-y-2 text-sm leading-relaxed text-slate-600 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:text-xs [&_code]:text-marca [&_li]:ml-4 [&_li]:list-disc [&_ul]:space-y-1"><p>Tailwind CSS es un framework <strong>utility-first</strong>: en lugar de componentes ya armados, ofrece miles de clases pequeñas (<code>flex</code>, <code>p-4</code>, <code>text-center</code>, <code>hover:bg-blue-600</code>) que se combinan directamente en el HTML para construir cualquier diseño. Lo creó Adam Wathan (2017) y su versión 4 (2025) se configura desde el propio CSS con un motor nuevo y más rápido.</p></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="mb-3 flex items-center gap-3">
+                    <span class="grid size-10 place-items-center rounded-xl bg-marca/10 text-marca"><i class="fa-solid fa-thumbs-up"></i></span>
+                    <h3 class="text-lg font-semibold text-slate-900">Ventajas</h3>
+                </div>
+                <div class="space-y-2 text-sm leading-relaxed text-slate-600 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:text-xs [&_code]:text-marca [&_li]:ml-4 [&_li]:list-disc [&_ul]:space-y-1"><ul><li>Diseños a medida sin salir del HTML ni inventar nombres de clases.</li><li>En producción solo se incluye el CSS que realmente usas: archivos muy livianos.</li><li>Responsive y estados con prefijos (<code>md:</code>, <code>hover:</code>, <code>dark:</code>).</li><li>Escala de espaciados, colores y tamaños consistente.</li><li>Encaja muy bien con componentes de React, Vue o Astro.</li></ul></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="mb-3 flex items-center gap-3">
+                    <span class="grid size-10 place-items-center rounded-xl bg-marca/10 text-marca"><i class="fa-solid fa-screwdriver-wrench"></i></span>
+                    <h3 class="text-lg font-semibold text-slate-900">Usos</h3>
+                </div>
+                <div class="space-y-2 text-sm leading-relaxed text-slate-600 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:text-xs [&_code]:text-marca [&_li]:ml-4 [&_li]:list-disc [&_ul]:space-y-1"><ul><li>Interfaces con identidad visual propia.</li><li>Sistemas de diseño y librerías de componentes.</li><li>Aplicaciones con frameworks de JavaScript.</li><li>Prototipos rápidos de pantallas personalizadas.</li></ul></div>
+            </div>
+            <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:-translate-y-1 hover:shadow-lg">
+                <div class="mb-3 flex items-center gap-3">
+                    <span class="grid size-10 place-items-center rounded-xl bg-marca/10 text-marca"><i class="fa-solid fa-rocket"></i></span>
+                    <h3 class="text-lg font-semibold text-slate-900">Aplicaciones</h3>
+                </div>
+                <div class="space-y-2 text-sm leading-relaxed text-slate-600 [&_code]:rounded [&_code]:bg-slate-100 [&_code]:px-1 [&_code]:text-xs [&_code]:text-marca [&_li]:ml-4 [&_li]:list-disc [&_ul]:space-y-1"><p><strong>En esta página:</strong> el diseño completo (tarjetas con ficha técnica, barra de filtros, efectos al pasar el mouse y menú móvil) sale de clases utilitarias escritas en el HTML. Lo único de CSS propio es el carrito, el pago y la notificación, que comparte todo el sitio.</p><p><strong>Fuera del proyecto:</strong> aplicaciones web, tiendas y páginas de producto. <strong>Ojo:</strong> el HTML se llena de clases y cuesta memorizarlas al inicio. Aquí se usa el script de navegador por simplicidad; en producción se compila con la herramienta de línea de comandos o con Vite.</p></div>
+            </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- ============ PIE DE PÁGINA ============ -->
